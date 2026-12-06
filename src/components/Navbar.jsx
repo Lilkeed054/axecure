@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiSearch, FiHeart, FiShoppingBag, FiMenu, FiX, FiChevronDown } from 'react-icons/fi';
 import { useShop } from '../context/ShopContext.jsx';
 import Magnetic from './Magnetic.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 
 const MEGA = [
   { label: 'Men', path: '/shop?gender=men' },
@@ -13,12 +14,19 @@ const MEGA = [
   { label: 'Best Sellers', path: '/shop?sort=bestsellers' }
 ];
 
+const NAV_LINKS = [
+  { label: 'Home', to: '/', end: true },
+  { label: 'Shop', to: '/shop' },
+  { label: 'Collections', to: '/collections' },
+  { label: 'Contact', to: '/contact' }
+];
+
 export default function Navbar({ onOpenSearch, onOpenCart }) {
   const { cartCount, wishlist } = useShop();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mega, setMega] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -49,8 +57,22 @@ export default function Navbar({ onOpenSearch, onOpenCart }) {
           </Link>
 
           <nav className="nav__links d-none d-lg-flex">
-            <NavLink to="/" end>Home</NavLink>
-            <NavLink to="/shop">Shop</NavLink>
+            {NAV_LINKS.slice(0, 2).map(l => (
+              <NavLink key={l.to} to={l.to} end={l.end}>
+                {({ isActive }) => (
+                  <>
+                    <span>{l.label}</span>
+                    {isActive && (
+                      <motion.span
+                        className="nav__link-indicator"
+                        layoutId="nav-indicator"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                  </>
+                )}
+              </NavLink>
+            ))}
             <button
               className="nav__dropdown"
               onMouseEnter={() => setMega(true)}
@@ -59,11 +81,26 @@ export default function Navbar({ onOpenSearch, onOpenCart }) {
             >
               Categories <FiChevronDown size={13} />
             </button>
-            <NavLink to="/collections">Collections</NavLink>
-            <NavLink to="/contact">Contact</NavLink>
+            {NAV_LINKS.slice(2).map(l => (
+              <NavLink key={l.to} to={l.to}>
+                {({ isActive }) => (
+                  <>
+                    <span>{l.label}</span>
+                    {isActive && (
+                      <motion.span
+                        className="nav__link-indicator"
+                        layoutId="nav-indicator"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                  </>
+                )}
+              </NavLink>
+            ))}
           </nav>
 
           <div className="nav__actions">
+            <ThemeToggle />
             <button onClick={onOpenSearch} aria-label="Search" data-cursor="SEARCH">
               <FiSearch size={19} />
             </button>
@@ -94,9 +131,7 @@ export default function Navbar({ onOpenSearch, onOpenCart }) {
                   <p className="mega__label">Shop By</p>
                   {MEGA.map(l => (
                     <Magnetic key={l.label} strength={0.2}>
-                      <Link to={l.path} className="mega__link">
-                        {l.label}
-                      </Link>
+                      <Link to={l.path} className="mega__link">{l.label}</Link>
                     </Magnetic>
                   ))}
                 </div>
@@ -152,9 +187,7 @@ export default function Navbar({ onOpenSearch, onOpenCart }) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + i * 0.05 }}
                 >
-                  <Link to={path} onClick={() => setMenuOpen(false)}>
-                    {label}
-                  </Link>
+                  <Link to={path} onClick={() => setMenuOpen(false)}>{label}</Link>
                 </motion.div>
               ))}
             </div>

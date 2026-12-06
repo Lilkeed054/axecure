@@ -9,10 +9,7 @@
     transform: translateY(30px);
     transition: opacity 0.8s, transform 0.8s;
   }
-  .fade-up.in-view {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .fade-up.in-view { opacity: 1; transform: translateY(0); }
   
   .animated-underline {
     position: relative;
@@ -28,27 +25,15 @@
     background: var(--red);
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+    transition: transform 0.4s var(--ease-out);
   }
-  .animated-underline:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
+  .animated-underline:hover::after { transform: scaleX(1); transform-origin: left; }
   
-  :focus-visible {
-    outline: 2px solid var(--red);
-    outline-offset: 3px;
-  }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
   
-  /* Reveal lines for clip-path text */
-  .reveal-line {
-    display: block;
-    overflow: hidden;
-  }
+  .reveal-line { display: block; overflow: hidden; }
   
-  /* Number counter pulse */
-  @keyframes numberPulse {
-    0% { color: var(--red); transform: scale(1); }
-    50% { color: var(--sky-deep); transform: scale(1.05); }
-    100% { color: var(--red); transform: scale(1); }
+  /* Theme-aware form controls */
+  input, select, textarea {
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
   }

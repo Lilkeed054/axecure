@@ -6,13 +6,16 @@ import './styles/global.css';
 import './styles/animations.css';
 import App from './App.jsx';
 import { ShopProvider } from './context/ShopContext.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <ShopProvider>
-        <App />
-      </ShopProvider>
-    </BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter>
+        <ShopProvider>
+          <App />
+        </ShopProvider>
+      </BrowserRouter>
+    </ThemeProvider>
   </React.StrictMode>
 );
