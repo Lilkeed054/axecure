@@ -7,7 +7,7 @@ import CustomCursor from './components/CustomCursor.jsx';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import CartDrawer from './components/CartDrawer.jsx';
-import SearchOverlay from './components/Searchoverlay.jsx';
+import SearchOverlay from './components/SearchOverlay.jsx';
 import PageTransition from './components/PageTransition.jsx';
 
 import Home from './pages/Home.jsx';
